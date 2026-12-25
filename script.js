@@ -8,5 +8,8 @@ function getComputerChoice(){
     return "scissors";
 }
 
-console.log(getComputerChoice())
+/* prompt player for throw */
 
+function getPlayerChoice(){
+    return prompt("Rock, paper, or scissors?").toLowerCase();
+}
