@@ -74,5 +74,26 @@ function playRound(humanChoice, computerChoice){
 
 }
 
+/* Plays a full game of rock paper scissors. First to 3 wins */
 
-console.log(playRound(getHumanChoice(), getComputerChoice()))
+function playGame(humanScore, computerScore){
+    let round = 1;
+    while(humanScore < 3 && computerScore < 3){
+       winner = playRound(getHumanChoice(), getComputerChoice())
+       if (winner === 0){
+            computerScore++
+       }
+       else{
+            humanScore++
+       }
+       console.log(`Score after round ${round} is ${humanScore} : ${computerScore}`)
+       round++
+    }
+    console.log(`Final score is ${humanScore} : ${computerScore}`)
+    if (humanScore == 3){
+        console.log("You win.")
+    }
+    else{
+        console.log("You lose")
+    }
+}
