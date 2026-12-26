@@ -19,8 +19,12 @@ function getComputerChoice(){
 
 function getHumanChoice(){
     choice = prompt("Rock, paper, or scissors?").toLowerCase();
-    console.log(`You chose ${choice}.`)
-    return choice
+    if (choice === "rock" || choice === "paper" || choice === "scissors"){
+        console.log(`You chose ${choice}.`)
+        return choice
+    }
+    console.log("Invalid choice. Choose rock, paper, or scissors.")
+    return getHumanChoice();
 }
 
 let humanScore = 0;
