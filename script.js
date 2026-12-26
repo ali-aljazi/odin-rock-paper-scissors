@@ -18,13 +18,15 @@ function getComputerChoice(){
 /* prompt player for throw */
 
 function getHumanChoice(){
-    choice = prompt("Rock, paper, or scissors?").toLowerCase();
-    if (choice === "rock" || choice === "paper" || choice === "scissors"){
-        console.log(`You chose ${choice}.`)
-        return choice
+    let valid = false
+    while (!valid){
+        choice = prompt("Choose rock, paper, or scissors?").toLowerCase();
+        if (choice === "rock" || choice === "paper" || choice === "scissors"){
+            console.log(`You chose ${choice}.`)
+            return choice
+        }
+        console.log("invalid choice")
     }
-    console.log("Invalid choice. Choose rock, paper, or scissors.")
-    return getHumanChoice();
 }
 
 let humanScore = 0;
