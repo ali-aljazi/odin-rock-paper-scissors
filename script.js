@@ -3,10 +3,14 @@ let canClick = true;
 let humanScore = 0;
 let computerScore = 0;
 
+tracker.style.maxHeight = '150px';
+tracker.style.overflowY = 'auto';
+
 function addLine(text){
     const line = document.createElement("p");
     line.textContent = text;
     tracker.appendChild(line);
+    tracker.scrollTop = tracker.scrollHeight;
 }
 
 /* randomly selects computer throw*/
