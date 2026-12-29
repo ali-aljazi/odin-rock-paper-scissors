@@ -15,26 +15,15 @@ function getComputerChoice(){
     return "scissors";
 }
 
-/* prompt player for throw */
+/* interprets player choice through click */
 
-function getHumanChoice(){
-    let valid = false
-    while (!valid){
-        choice = prompt("Choose rock, paper, or scissors?").toLowerCase();
-        if (choice === "rock" || choice === "paper" || choice === "scissors"){
-            console.log(`You chose ${choice}.`)
-            return choice
-        }
-        console.log("invalid choice")
-    }
+function getHumanChoice(event){
+    const clickedButton = event.target;
+    const result = clickedButton.textContent.toLowerCase();
+    console.log(result)
 }
 
-let humanScore = 0;
-let computerScore = 0;
-
-
-/* plays a round and returns 0 if human loses and 1 if human wins.
-   recursive call to function for a draw. */
+/* plays a round and determines win, loss or draw. */
 
 function playRound(humanChoice, computerChoice){
     if (humanChoice === computerChoice){
@@ -75,7 +64,7 @@ function playRound(humanChoice, computerChoice){
 
 }
 
-/* Plays a full game of rock paper scissors. First to 3 wins */
+/* Plays a full game of rock paper scissors. First to 5 wins */
 
 function playGame(humanScore = 0, computerScore = 0){
     let round = 1;
@@ -103,7 +92,6 @@ function playGame(humanScore = 0, computerScore = 0){
 const buttons = document.querySelectorAll("ul button");
 
 buttons.forEach((button) => {
-    button.addEventListener('click', (event) =>{
-        console.log('clicked')
-    })
-})
+    button.addEventListener('click', getHumanChoice)
+
+});
