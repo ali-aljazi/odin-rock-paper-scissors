@@ -38,9 +38,8 @@ let computerScore = 0;
 
 function playRound(humanChoice, computerChoice){
     if (humanChoice === computerChoice){
-        console.log("It's a tie. Keep going.")
-
-        return playRound(getHumanChoice(), getComputerChoice());
+        console.log("It's a draw")
+        return 2
     }
 
     else if (humanChoice === "rock"){
@@ -78,24 +77,33 @@ function playRound(humanChoice, computerChoice){
 
 /* Plays a full game of rock paper scissors. First to 3 wins */
 
-function playGame(humanScore, computerScore){
+function playGame(humanScore = 0, computerScore = 0){
     let round = 1;
-    while(humanScore < 3 && computerScore < 3){
+    while(humanScore < 5 && computerScore < 5){
        winner = playRound(getHumanChoice(), getComputerChoice())
        if (winner === 0){
             computerScore++
        }
-       else{
+       if (winner === 1){
             humanScore++
        }
        console.log(`Score after round ${round} is ${humanScore} : ${computerScore}`)
        round++
     }
     console.log(`Final score is ${humanScore} : ${computerScore}`)
-    if (humanScore == 3){
+    if (humanScore == 5){
         console.log("You win.")
     }
     else{
         console.log("You lose")
     }
 }
+
+
+const buttons = document.querySelectorAll("ul button");
+
+buttons.forEach((button) => {
+    button.addEventListener('click', (event) =>{
+        console.log('clicked')
+    })
+})
