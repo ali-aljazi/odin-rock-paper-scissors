@@ -1,3 +1,7 @@
+const tracker = document.querySelector("div");
+let canClick = true;
+let humanScore = 0;
+let computerScore = 0;
 
 /* randomly selects computer throw*/
 
@@ -15,83 +19,48 @@ function getComputerChoice(){
     return "scissors";
 }
 
-/* interprets player choice through click */
-
-function getHumanChoice(event){
-    const clickedButton = event.target;
-    const result = clickedButton.textContent.toLowerCase();
-    console.log(result)
-}
-
 /* plays a round and determines win, loss or draw. */
 
 function playRound(humanChoice, computerChoice){
+    if(humanScore == 5 || computerScore == 5){
+        canClick = false;
+        return;
+    }
+
     if (humanChoice === computerChoice){
         console.log("It's a draw")
-        return 2
     }
 
-    else if (humanChoice === "rock"){
-        if (computerChoice === "scissors"){
-            console.log("Rock beats scissors. You win.")
-            return 1
+    else if (humanChoice === "rock" && computerChoice === "scissors" ||
+        humanChoice === "paper" && computerChoice === "rock" ||
+        humanChoice === "scissors" && computerChoice === "paper"){
+            console.log(`${humanChoice} beats ${computerChoice}. You Win.`);
+            humanScore++;
         }
-        else{
-            console.log("Paper beats rock. You lose.")
-            return 0
-        }
+
+    else {
+        console.log(`${computerChoice} beats ${humanChoice}. You lose`)
+        computerScore++
     }
-     else if (humanChoice === "paper"){
-        if (computerChoice === "rock"){
-            console.log("Paper beats rock. You win.")
-            return 1
-        }
-        else {
-            console.log("Scissors beats paper. You lose.")
-            return 0
-        }
-     }
-     else{
-        if (computerChoice === "paper"){
-            console.log("Scissors beats paper. You win.")
-            return 1
-        }
-        else{
-            console.log("Rock beats scissors. You lose")
-            return 0
-        }
-     }
+    
+    console.log(`The score is ${humanScore} : ${computerScore}`);
+    if (humanScore == 5 || computerScore == 5){
+        canClick = false;
+    }
+    return;
+    
+
 
 }
-
-/* Plays a full game of rock paper scissors. First to 5 wins */
-
-function playGame(humanScore = 0, computerScore = 0){
-    let round = 1;
-    while(humanScore < 5 && computerScore < 5){
-       winner = playRound(getHumanChoice(), getComputerChoice())
-       if (winner === 0){
-            computerScore++
-       }
-       if (winner === 1){
-            humanScore++
-       }
-       console.log(`Score after round ${round} is ${humanScore} : ${computerScore}`)
-       round++
-    }
-    console.log(`Final score is ${humanScore} : ${computerScore}`)
-    if (humanScore == 5){
-        console.log("You win.")
-    }
-    else{
-        console.log("You lose")
-    }
-}
-
 
 const buttons = document.querySelectorAll("ul button");
 
 buttons.forEach((button) => {
-    button.addEventListener('click', getHumanChoice)
-
+    button.addEventListener('click', (event) => {
+        if(!canClick) return;
+        else{console.log(`You chose ${event.target.textContent.toLowerCase()}`)
+        const choice = event.target.textContent.toLowerCase();
+        playRound(choice, getComputerChoice())}
+    })
 });
+
